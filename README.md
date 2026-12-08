@@ -1,4 +1,4 @@
-# Aplikasi Navigasi Multi-Tujuan: Tempat Nugas 24 Jam (Surabaya)
+# WEB Navigasi Multi-Tujuan: Tempat Nugas 24 Jam (Surabaya)
 
 Proyek 2 Mata Kuliah **Struktur Data dan Analisa Algoritma (EC234303)** — Departemen Teknik Komputer, Institut Teknologi Sepuluh Nopember (ITS).
 
