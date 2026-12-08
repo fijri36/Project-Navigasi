@@ -1,23 +1,15 @@
-# WEB Navigasi Multi-Tujuan: Tempat Nugas 24 Jam (Surabaya)
-
-Proyek 2 Mata Kuliah **Struktur Data dan Analisa Algoritma (EC234303)** — Departemen Teknik Komputer, Institut Teknologi Sepuluh Nopember (ITS).
+# WEB Navigasi Tempat Nugas 24 Jam Sekitar ITS
 
 ## Deskripsi
-Aplikasi web interaktif berbasis peta untuk merencanakan rute kunjungan ke beberapa tempat nugas 24 jam di Surabaya dari satu titik awal. Seluruh struktur data dan algoritma graf (Haversine, Adjacency List, BFS, DFS, Tree, Dijkstra, dan Greedy Nearest Neighbor) diimplementasikan sendiri menggunakan **HTML, CSS, dan JavaScript murni** tanpa framework maupun API routing eksternal, dengan visualisasi peta **Leaflet.js 1.9.4** dan tile gratis **OpenStreetMap**.
+Aplikasi web interaktif berbasis peta untuk merencanakan rute kunjungan ke beberapa tempat nugas 24 jam disekitar ITS, Surabaya. 
 
-Tema tampilan menggunakan perpaduan **hijau muda sage** dan **coklat tua**, serta responsif untuk layar desktop maupun HP.
-
-### Daftar Lokasi (Node)
+### Daftar Lokasi 
 1. **Ciamso Dharmahusada** (`ciamso`) — Jl. Raya Dharmahusada Indah Blok D6 No. 79
 2. **Kaladulu Dharmahusada** (`kaladulu`) — Jl. Raya Dharma Husada Indah No. D-16
 3. **Kopi Kenangan Raya Galaxy** (`kopikenangan`) — Jl. Dr. Ir. H. Soekarno No. 196 (MERR / Raya Galaxy)
 4. **Kogu Space Jl. Arif** (`kogu`) — Jl. Arif Rahman Hakim No. 59
 5. **Fourspace Mulyosari** (`fourspace`) — Jl. Raya Mulyosari No. 181
 6. **CW Coffee and Eatery** (`cwcoffee`) — Jl. Cempaka No. 1, Tegalsari / Genteng
-
-> **Catatan Koordinat:** Titik koordinat pada `js/data.js` masih berupa perkiraan kawasan dan perlu diverifikasi langsung lewat Google Maps atau OpenStreetMap agar tepat di bangunan masing-masing.
-
----
 
 ## Fitur Utama
 1. **Pemilihan Titik Interaktif di Peta**
