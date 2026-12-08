@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Navigasi Tempat Nugas 24 Jam - Surabaya</title>
+
+  <!-- CSS Leaflet.js versi 1.9.4 dari CDN jsdelivr untuk merender peta dan kontrol peta -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.css">
+
+  <!-- CSS buatan sendiri untuk tata letak dan tema warna hijau muda sage & coklat tua -->
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <div class="wadah-utama">
+    <!-- Panel kiri berisi informasi aplikasi dan kontrol pengguna -->
+    <aside class="panel-kiri">
+      <header class="header-panel">
+        <h1>Navigasi Tempat Nugas 24 Jam</h1>
+        <p class="subjudul">Struktur Data &amp; Analisa Algoritma (EC234303)</p>
+      </header>
+
+      <div class="isi-panel">
+        <!-- Kartu 1: Pemilihan titik awal dan daftar tujuan -->
+        <section class="kartu">
+          <h2>1. Pilih titik di peta</h2>
+          <p class="keterangan">
+            Klik titik pertama di peta sebagai <strong>titik awal (S)</strong>, lalu klik titik lain sebagai <strong>tujuan (1, 2, ...)</strong>. Klik tujuan lagi untuk membatalkan.
+          </p>
+
+          <div class="blok-pilihan">
+            <div class="label-kecil">Titik Awal</div>
+            <div id="info-titik-awal" class="kotak-awal-kosong">
+              Belum dipilih (klik titik di peta)
+            </div>
+          </div>
+
+          <div class="blok-pilihan">
+            <div class="label-kecil">Daftar Tujuan</div>
+            <ul id="daftar-tujuan-panel" class="daftar-tujuan">
+              <li class="teks-kosong">Belum ada tujuan dipilih</li>
+            </ul>
+          </div>
+        </section>
+
+        <!-- Kartu 2: Pilihan cara menjalankan rute -->
+        <section class="kartu">
+          <h2>2. Pilih cara menjalankan rute</h2>
+          <div class="daftar-radio">
+            <label id="label-mode-urutan" class="kartu-radio aktif">
+              <input type="radio" name="mode-rute" id="mode-urutan" value="urutan" checked>
+              <div class="isi-radio">
+                <div class="judul-radio">Sesuai Urutan</div>
+                <div class="ket-radio">Mengunjungi tujuan persis sesuai urutan yang kamu pilih.</div>
+              </div>
+            </label>
+
+            <label id="label-mode-greedy" class="kartu-radio">
+              <input type="radio" name="mode-rute" id="mode-greedy" value="greedy">
+              <div class="isi-radio">
+                <div class="judul-radio">Otomatis (Greedy)</div>
+                <div class="ket-radio">Selalu menuju titik terdekat berikutnya lewat jalan (Dijkstra).</div>
+              </div>
+            </label>
+          </div>
+        </section>
+
+        <p id="pesan-peringatan" class="pesan-peringatan" hidden></p>
+
+        <div class="baris-tombol baris-tombol-luar">
+          <button id="tombol-hitung" class="tombol-utama" type="button">
+            Hitung Rute
+          </button>
+          <button id="tombol-reset" class="tombol-sekunder" type="button">
+            Reset
+          </button>
+        </div>
+
+        <!-- Kartu 3: Hasil perhitungan rute (disembunyikan sebelum dihitung) -->
+        <section id="kartu-hasil" class="kartu" hidden>
+          <h2>3. Hasil rute</h2>
+
+          <div class="blok-pilihan">
+            <div class="label-kecil">Urutan Kunjungan</div>
+            <div id="hasil-urutan-chip" class="daftar-chip"></div>
+          </div>
+
+          <div class="blok-pilihan">
+            <div class="label-kecil">Rincian Tiap Ruas</div>
+            <ul id="hasil-daftar-ruas" class="daftar-ruas"></ul>
+          </div>
+
+          <div class="kotak-total-jarak">
+            <div class="label-total">Total Jarak Tempuh</div>
+            <div id="hasil-total-jarak" class="angka-total">0 m</div>
+          </div>
+
+          <p id="hasil-perbandingan" class="teks-perbandingan"></p>
+        </section>
+
+        <!-- Kartu Mode Belajar: animasi BFS, DFS, dan tampilan Tree -->
+        <section class="kartu">
+          <h2>Mode Belajar (Graf &amp; Tree)</h2>
+          <p class="keterangan">
+            Pilih titik awal <strong>(S)</strong> di peta lalu amati cara kerja BFS, DFS, dan struktur Pohon (Tree) dari titik tersebut.
+          </p>
+
+          <div class="baris-tombol-belajar">
+            <button id="tombol-bfs" class="tombol-belajar" type="button">Jalankan BFS</button>
+            <button id="tombol-dfs" class="tombol-belajar" type="button">Jalankan DFS</button>
+            <button id="tombol-pohon" class="tombol-belajar" type="button">Tampilkan Pohon</button>
+          </div>
+
+          <div id="wadah-output-belajar" class="kotak-belajar" hidden>
+            <div id="judul-belajar" class="judul-belajar"></div>
+            <pre id="isi-belajar" class="isi-belajar"></pre>
+          </div>
+        </section>
+      </div>
+    </aside>
+
+    <!-- Area kanan untuk menampilkan peta interaktif Leaflet -->
+    <main class="area-peta">
+      <div id="peta"></div>
+
+      <!-- Legenda ringkas di sudut peta agar arti warna marker mudah dibaca -->
+      <div class="legenda-peta" aria-label="Legenda Peta">
+        <div class="item-legenda">
+          <span class="contoh-legenda contoh-awal">S</span>
+          <span>Titik Awal</span>
+        </div>
+        <div class="item-legenda">
+          <span class="contoh-legenda contoh-tujuan">1</span>
+          <span>Tujuan</span>
+        </div>
+        <div class="item-legenda">
+          <span class="contoh-legenda contoh-belajar">1</span>
+          <span>BFS / DFS</span>
+        </div>
+        <div class="item-legenda">
+          <span class="garis-legenda"></span>
+          <span>Jalan Graf</span>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <!-- Urutan script wajib: Leaflet -> data.js -> algoritma.js -> app.js -->
+  <script src="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.js"></script>
+  <script src="js/data.js"></script>
+  <script src="js/algoritma.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
