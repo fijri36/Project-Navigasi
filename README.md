@@ -27,18 +27,7 @@ Aplikasi web interaktif berbasis peta untuk merencanakan rute kunjungan ke beber
    - **Jalankan BFS & Jalankan DFS:** Animasi marker menyala ungu bernomor satu per satu disertai urutan teks di panel.
    - **Tampilkan Pohon:** Membangun struktur Tree dari hasil BFS titik awal dan menampilkannya dalam bentuk pohon berindentasi.
 5. **Animasi Kendaraan**
-   - Setelah rute dihitung, ikon kendaraan (`🛵`) bergerak menyusuri ruas-ruas rute di peta secara halus.
-
----
-
-## Cara Menjalankan
-1. Unduh atau buka folder proyek ini di **VS Code**.
-2. Jalankan dengan salah satu cara berikut (tanpa perlu `npm install` atau build tool):
-   - Klik kanan `index.html` → **Open with Live Server** (disarankan), **atau**
-   - **Double-click** file `index.html` untuk membukanya langsung di browser modern (Chrome/Edge/Firefox).
-3. Pastikan koneksi internet aktif agar library Leaflet.js dari CDN jsdelivr dan tile peta OpenStreetMap dapat dimuat.
-
----
+   - Setelah rute dihitung, ikon kendaraan bergerak menyusuri ruas-ruas rute di peta.
 
 ## Penjelasan Tiap Algoritma (`js/algoritma.js`)
 
@@ -65,50 +54,3 @@ Aplikasi web interaktif berbasis peta untuk merencanakan rute kunjungan ke beber
 
 7. **Mode Rute Greedy (Nearest Neighbor) — `ruteGreedy(graph, titikAwal, daftarTujuan)`**
    - Pada setiap posisi saat ini, algoritma menghitung jarak lewat jalan (`dijkstra`) ke semua tujuan yang belum dikunjungi, lalu langsung memilih yang paling dekat hingga seluruh tujuan habis.
-
----
-
-## Kaitan dengan Materi Kuliah (EAS)
-
-| Materi EAS | Implementasi di Proyek |
-|---|---|
-| **Graph** | Jaringan 6 kafe & 8 jalan dua arah di Surabaya direpresentasikan sebagai *undirected weighted graph* berbentuk **Adjacency List** pada `buatGraph()`. |
-| **Tree** | Hasil penelusuran BFS membentuk *Spanning Tree* berakar pada `titikAwal` dengan relasi `induk` dan `anak` pada `buatPohon()`. |
-| **BFS** | Penelusuran melebar memakai **Queue** (`shift()`) di `bfs()`, dipakai untuk cek keterhubungan (`semuaTerhubung()`) dan animasi Mode Belajar. |
-| **DFS** | Penelusuran mendalam memakai **Rekursi** (Call Stack) di `dfs()`, divisualisasikan pada animasi Mode Belajar. |
-| **Dijkstra** | Pencarian *Single-Source Shortest Path* antar dua titik di graf berbobot jarak Haversine pada `dijkstra()`. |
-| **Greedy Algorithm** | Strategi heuristik *Nearest Neighbor* pada `ruteGreedy()` yang mengambil keputusan terbaik lokal di setiap langkah. |
-
----
-
-## Catatan Penting: Greedy Tidak Selalu Menghasilkan Rute Total Terpendek
-Algoritma **Greedy (Nearest Neighbor)** bekerja dengan prinsip *myopic* (rabun dekat): di setiap langkah ia hanya memilih tujuan **terdekat saat ini** tanpa memperhitungkan posisi tujuan-tujuan sisanya di langkah berikutnya.
-
-Akibatnya:
-- Kadang pilihan terdekat pertama justru membawa kita menjauh dari kelompok tujuan lain, sehingga memaksa perjalanan balik (*backtrack*) yang panjang di akhir rute.
-- Dalam kondisi tertentu, urutan kunjungan yang ditentukan secara global (atau kebetulan lewat mode **Sesuai Urutan**) bisa menghasilkan total jarak yang **lebih pendek** daripada mode Greedy.
-- Untuk menjamin rute multi-tujuan yang paling minimum secara mutlak di semua kemungkinan, diperlukan pendekatan seperti *Dynamic Programming* atau *Branch and Bound* (varian *Traveling Salesman Problem*), bukan Greedy semata.
-
----
-
-## Struktur File
-```
-├── index.html        -> kerangka halaman & urutan pemuatan script
-├── css/
-│   └── style.css     -> tema hijau muda sage & coklat tua, layout desktop/HP, marker
-├── js/
-│   ├── data.js       -> daftar 6 lokasi tempat nugas & 8 ruas jalan dua arah
-│   ├── algoritma.js  -> seluruh algoritma graf & routing (tanpa kode tampilan)
-│   └── app.js        -> peta Leaflet, interaksi klik, gambar rute, Mode Belajar & animasi
-└── README.md         -> dokumentasi proyek
-```
-
----
-
-## Screenshot
-*(Tambahkan screenshot tampilan aplikasi di laptop dan HP sebelum dikumpulkan/dipresentasikan.)*
-
-```markdown
-![Tampilan Desktop Aplikasi Navigasi](assets/screenshot-desktop.png)
-![Tampilan Mode Belajar dan Hasil Rute](assets/screenshot-hasil.png)
-```
