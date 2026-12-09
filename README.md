@@ -70,11 +70,3 @@ Aplikasi ini mengimplementasikan beberapa algoritma dan struktur data yang berka
 | BFS | Menelusuri graph secara melebar berdasarkan level. |
 | DFS | Menelusuri graph secara mendalam pada setiap cabang. |
 | Tree | Merepresentasikan hasil traversal BFS dalam bentuk struktur pohon. |
-
----
-
-## 👩‍💻 Contributors
-
-Dikembangkan sebagai project pembelajaran untuk mengeksplorasi penerapan algoritma dan struktur data dalam pengembangan aplikasi web interaktif.
-
-**Made with ☕ in Surabaya.**
