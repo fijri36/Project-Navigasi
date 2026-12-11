@@ -43,7 +43,6 @@ Menelusuri node sedalam mungkin pada satu cabang sebelum kembali dan melanjutkan
 Menampilkan struktur Tree berdasarkan hasil penelusuran BFS dari titik awal.
 
 ---
-
 ## Daftar Lokasi
 
 Aplikasi ini menyediakan enam lokasi tempat nugas yang tersebar di beberapa area Surabaya.
@@ -70,3 +69,14 @@ Aplikasi ini mengimplementasikan beberapa algoritma dan struktur data yang berka
 | BFS | Menelusuri graph secara melebar berdasarkan level. |
 | DFS | Menelusuri graph secara mendalam pada setiap cabang. |
 | Tree | Merepresentasikan hasil traversal BFS dalam bentuk struktur pohon. |
+
+## Demo Video
+https://github.com/user-attachments/assets/72cc425f-b34a-47a3-8189-be0abdb9ec43
+
+## Technologies
+- HTML
+- CSS
+- JavaScript
+- Leaflet.js
+- OpenStreetMap
+
